@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Event Management</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container nav-content">
+                <a class="brand" asp-controller="Events" asp-action="Index">Event Management</a>
+                <div>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <span class="welcome">Welcome, @User.Identity.Name</span>
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-secondary">Logout</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container page-content">
+        @RenderBody()
+    </main>
+</body>
+</html>

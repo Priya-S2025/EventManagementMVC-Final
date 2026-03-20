@@ -1,0 +1,48 @@
+@model EventManagementMVC.Models.Event
+@{
+    ViewData["Title"] = "Add Event";
+}
+
+<div class="form-card wide-card">
+    <h1>Add Event</h1>
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="validation"></div>
+
+        <div class="form-group">
+            <label asp-for="Title"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="validation"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Description" class="validation"></span>
+        </div>
+
+        <div class="two-column">
+            <div class="form-group">
+                <label asp-for="Date"></label>
+                <input asp-for="Date" class="form-control" type="date" />
+                <span asp-validation-for="Date" class="validation"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Time"></label>
+                <input asp-for="Time" class="form-control" type="time" />
+                <span asp-validation-for="Time" class="validation"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Location"></label>
+            <input asp-for="Location" class="form-control" />
+            <span asp-validation-for="Location" class="validation"></span>
+        </div>
+
+        <div class="button-row">
+            <button type="submit" class="btn">Save Event</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
